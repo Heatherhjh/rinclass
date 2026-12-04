@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>린스쿨 12기 사역보고</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..900&display=swap">
+<style>
+:root{
+  --ink:#17301F; --soft:#4A5A4F; --paper:#F7F8F3; --pale:#E7EFE3;
+  --green:#2F7A4D; --forest:#1E3A28; --mint:#A8D5B5; --light:#F2F6EF; --line:#CFDCCB;
+}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',Arial,sans-serif;display:flex;flex-direction:column;box-sizing:border-box}
+section.tint{background:var(--pale)}
+section.dark{background:var(--forest);color:var(--light)}
+section.accent{background:var(--green);color:var(--light)}
+section.withfoot{padding:128px 128px 160px}
+
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:.08em;color:var(--green);margin:0 0 20px}
+.dark .eyebrow{color:var(--mint)}
+.title{font-size:72px;font-weight:800;line-height:1.15;margin:0;color:var(--ink);letter-spacing:-.01em}
+.dark .title,.accent .title{color:var(--light)}
+.lead{font-size:32px;line-height:1.55;color:var(--soft);margin:24px 0 0}
+.dark .lead{color:#C9DCCD}
+.body{font-size:24px;line-height:1.6;color:var(--soft);margin:0}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;font-size:24px;color:var(--soft)}
+.dark .foot{color:#9FBBA6}
+
+/* cover */
+.cover-h{font-size:120px;font-weight:900;line-height:1.1;margin:0;color:var(--light);letter-spacing:-.02em}
+.cover-rule{width:160px;height:8px;background:var(--mint);margin:56px 0 40px;border-radius:4px}
+.cover-sub{font-size:32px;line-height:1.5;color:#C9DCCD;margin:0}
+.cover-leaf{position:absolute;right:128px;top:200px;width:560px;height:680px}
+
+/* cards */
+.cards{display:grid;gap:24px;margin-top:64px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:24px;padding:40px}
+.tint .card{background:var(--paper);border-color:transparent}
+.card h3{font-size:32px;font-weight:800;margin:0 0 16px;color:var(--ink)}
+.card .tag{font-size:24px;font-weight:700;color:var(--green);margin:0 0 12px}
+.card .body{font-size:24px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:72px}
+.stat{background:var(--paper);border-radius:24px;padding:40px 32px;border-top:8px solid var(--green)}
+.stat .num{font-size:120px;font-weight:900;line-height:1;color:var(--green);margin:0;letter-spacing:-.03em}
+.stat .unit{font-size:32px;font-weight:700;color:var(--ink);margin:16px 0 8px}
+.stat .note{font-size:24px;color:var(--soft);margin:0;line-height:1.45}
+
+/* growth rows */
+.rows{display:flex;flex-direction:column;margin-top:56px}
+.row{display:grid;grid-template-columns:420px 260px 120px 260px 1fr;align-items:center;padding:28px 0;border-top:2px solid var(--line)}
+.row:last-child{border-bottom:2px solid var(--line)}
+.row .lab{font-size:32px;font-weight:700;margin:0}
+.row .old{font-size:72px;font-weight:700;color:#7C8B80;margin:0;line-height:1}
+.row .arr{font-size:44px;color:var(--green);margin:0}
+.row .new{font-size:72px;font-weight:900;color:var(--green);margin:0;line-height:1}
+.row .delta{font-size:24px;font-weight:700;color:var(--ink);background:var(--pale);border-radius:999px;padding:8px 24px;justify-self:start;margin:0}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:14px;margin-top:48px}
+.bar{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:24px}
+.bar .bl{font-size:24px;font-weight:700;margin:0;text-align:right}
+.bar .track{display:flex;align-items:center;gap:16px}
+.bar .fill{height:36px;background:var(--green);border-radius:0 8px 8px 0}
+.bar .fill.lite{background:var(--mint)}
+.bar .bv{font-size:24px;font-weight:700;color:var(--ink);margin:0}
+
+/* chips */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.chip{display:flex;justify-content:space-between;align-items:baseline;background:var(--paper);border-radius:16px;padding:20px 28px}
+.chip .cn{font-size:24px;font-weight:700;margin:0}
+.chip .cv{font-size:32px;font-weight:800;color:var(--green);margin:0}
+.chip.new{border:2px dashed var(--green)}
+
+/* records */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:96px;margin-top:64px;align-items:start}
+.bignum{font-size:200px;font-weight:900;line-height:1;color:var(--green);margin:0;letter-spacing:-.04em}
+.bigunit{font-size:44px;font-weight:800;margin:16px 0 0}
+.months{display:flex;align-items:flex-end;gap:40px;height:360px;margin-top:24px}
+.mcol{display:flex;flex-direction:column;align-items:center;gap:12px;width:120px}
+.mcol .mbar{width:96px;background:var(--green);border-radius:12px 12px 0 0}
+.mcol .mv{font-size:32px;font-weight:800;margin:0}
+.mcol .ml{font-size:24px;color:var(--soft);margin:0}
+
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:80px;border-top:6px solid var(--line)}
+.tstep{padding:40px 32px 0 0;position:relative}
+.tstep .dot{width:28px;height:28px;border-radius:50%;background:var(--green);position:absolute;top:-17px;left:0}
+.tstep.last .dot{background:var(--forest);width:36px;height:36px;top:-21px}
+.tstep .tm{font-size:44px;font-weight:900;margin:0 0 12px;color:var(--ink)}
+.tstep .tt{font-size:24px;font-weight:700;color:var(--green);margin:0 0 8px}
+
+/* checklist */
+.checks{display:flex;flex-direction:column;margin-top:56px}
+.check{display:grid;grid-template-columns:72px 360px 1fr;align-items:center;padding:28px 0;border-top:2px solid var(--line)}
+.check:last-child{border-bottom:2px solid var(--line)}
+.check .cnum{font-size:44px;font-weight:900;color:var(--green);margin:0}
+.check .cwhen{font-size:32px;font-weight:800;margin:0}
+.check .cwhat{font-size:24px;line-height:1.5;color:var(--soft);margin:0}
+
+/* prayer */
+.prayers{display:flex;flex-direction:column;gap:28px;margin-top:64px}
+.pray{display:grid;grid-template-columns:64px 1fr;align-items:start}
+.pray .pn{font-size:32px;font-weight:900;color:var(--mint);margin:0}
+.pray .pt{font-size:32px;line-height:1.5;color:var(--light);margin:0}
+
+/* closing */
+.quote{font-size:120px;font-weight:900;line-height:1.2;margin:0;color:var(--light);letter-spacing:-.02em}
+.sign{font-size:32px;color:#DCEBDF;margin:56px 0 0}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes growy{from{transform:scaleY(0)}}
+.rise{animation:rise .6s ease-out both}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}.d5{animation-delay:.6s}
+.bar .fill{transform-origin:left;animation:grow .7s ease-out both}
+.mcol .mbar{transform-origin:bottom;animation:growy .7s ease-out both}
+
+/* logo + photos */
+.logo{position:absolute;left:128px;top:96px;width:240px;height:123px;object-fit:contain}
+.cover-pic{position:absolute;right:128px;top:240px;width:760px;height:570px;object-fit:cover;border-radius:28px;border:6px solid #2F7A4D}
+.photo{display:block;object-fit:cover;border-radius:24px}
+
+/* voice */
+.vsplit{display:grid;grid-template-columns:840px 1fr;gap:88px;align-items:center;flex:1}
+.vsplit.flip{grid-template-columns:1fr 840px}
+.qmark{font-size:160px;font-weight:900;line-height:.8;color:var(--mint);margin:0 0 8px}
+.vq{font-size:44px;font-weight:700;line-height:1.55;color:var(--ink);margin:0;word-break:keep-all}
+.vwho{font-size:24px;font-weight:700;color:var(--green);margin:32px 0 0}
+.dark .vq{color:var(--light)}
+.dark .vwho{color:var(--mint)}
+
+/* voices cards */
+.vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.vcard{background:var(--paper);border-radius:24px;padding:48px 40px;display:flex;flex-direction:column}
+.vcard .vt{font-size:32px;line-height:1.6;color:var(--ink);margin:0;word-break:keep-all}
+.vcard .vwho{margin-top:auto;padding-top:32px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:300px 300px;gap:24px;margin-top:56px}
+.gallery .big{grid-row:span 2}
+
+/* chips back */
+.chip.back{background:#D6EBDB}
+
+html,body{margin:0;height:100%;background:#0f1a13;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none}
+#stage>section.on{display:flex}
+img[data-crop]{object-fit:cover}
+#stage img{object-fit:cover}
+#ui{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;font:14px 'Noto Sans KR',sans-serif;color:#cfe0d4;opacity:.35;transition:opacity .2s;z-index:9}
+#ui:hover{opacity:1}
+#ui button{background:#1e3a28;color:#e7efe3;border:1px solid #2f7a4d;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+</style></head><body>
+<div id="stage">
+<section data-n="1" id="cover" class="dark" data-transition="fade">
+<img class="logo rise" src="img/logo.png" alt="린스쿨 로고 RIN Root International Network">
+<img class="cover-pic rise d2" src="img/2685e01e.webp" alt="줌 화면 속 쌤과 학생들이 손 인사를 하는 수업 장면 그림">
+<div style="margin-top:auto;margin-bottom:auto;width:820px">
+<p class="eyebrow rise">RIN SCHOOL · 2026 가을학기</p>
+<h1 class="cover-h rise d1">린스쿨 12기<br>사역보고</h1>
+<div class="cover-rule rise d2"></div>
+<p class="cover-sub rise d3">9월부터 12월까지, 열두 주의 기록<br>함께해 주신 선생님들께</p>
+</div>
+
+</section>
+
+<section data-n="2" id="supporters" class="tint">
+<p class="eyebrow">9월 OT에서 함께 정한 것</p>
+<h2 class="title">우리는 가르치기 전에 Support 해주는 쌤입니다</h2>
+<div class="cards" style="grid-template-columns:repeat(3,1fr)">
+<div class="card rise d1"><p class="tag">학습 서포터</p><h3>스스로 공부하도록 응원하기</h3><p class="body">현지·국제학교에서 더 잘 적응하도록, 그때 필요한 것이 공부면 공부, 고민이면 상담, 삶이면 나눔으로 곁에서 지켜봐 주었습니다.</p></div>
+<div class="card rise d2"><p class="tag">기도 서포터</p><h3>그 가정을 위해 기도하기</h3><p class="body">선교사님 가정이 보내 주신 기도편지를 함께 읽고, 아이를 가르칠 때 그 가정과 자녀를 위해 기도했습니다.</p></div>
+<div class="card rise d3"><p class="tag">동료 서포터</p><h3>서로의 발걸음을 격려하기</h3><p class="body">수업 후기를 나누고, 서로의 수고를 알아봐 주며 한 학기를 같이 걸었습니다.</p></div>
+</div>
+<p class="lead" style="margin-top:auto">12주는 짧지만, 아이에게는 또 하나의 안전한 작은 마을이 생기는 시간입니다.</p>
+
+</section>
+
+<section data-n="3" id="voices" class="tint">
+<p class="eyebrow">화면 너머의 한 학기</p>
+<h2 class="title">12주간 걸어온 시간들</h2>
+<img src="img/ec807f74.webp" alt="스크린샷 2026-12-02 오후 9.40.58.png" id="10f0a354" data-crop="1 50% 52.073%" style="position:absolute; top:320.16px; left:1134.58px; width:509.73px; height:260.18px">
+<img src="img/09a84238.webp" alt="image.png" id="b1409a3c" data-crop="1 50% 62.567%" style="position:absolute; top:calc(50% - 104.15px); left:calc(50% - 588.47px); width:452.48px; height:231.38px; transform:translate(-50%, -50%)">
+<img src="img/3c7eaa0b.webp" alt="image.png" id="43965828" data-crop="1.0004 50% 100%" style="position:absolute; top:calc(50% - 78.21px); left:calc(50% - 95.08px); width:449.18px; height:283.26px; transform:translate(-50%, -50%)">
+<img src="img/e6dfa7ca.webp" alt="image.png" id="0299bcaa" style="position:absolute; top:calc(50% - 380.63px); left:calc(50% + 170.99px); width:378.74px; height:263.99px; transform:translate(-50%, -50%)">
+<img src="img/c19285c8.webp" alt="image.png" id="0905c63b" style="position:absolute; top:calc(50% + 233.22px); left:calc(50% + 48.88px); width:393.72px; height:244.21px; transform:translate(-50%, -50%)">
+<img src="img/65c2f81e.webp" alt="image.png" id="7dac63ab" data-crop="1.0152 0% 100%" style="position:absolute; top:calc(50% + 286.53px); left:calc(50% - 489.92px); width:630.41px; height:384.79px; transform:translate(-50%, -50%)">
+<img src="img/c776f1b1.webp" alt="image.png" id="ce2a333b" style="position:absolute; top:calc(50% + 286.53px); left:calc(50% + 544.34px); width:471.65px; height:401.75px; transform:translate(-50%, -50%)">
+<img src="img/88387f24.webp" alt="image.png" id="bc5cf130" style="position:absolute; top:calc(50% - 383.16px); left:calc(50% + 647.89px); width:517.65px; height:244.94px; transform:translate(-50%, -50%)">
+
+</section>
+
+<section data-n="4" id="90e0f50b" class="tint">
+<p class="eyebrow">먼저 걸어 온 쌤들의 이야기</p>
+<h2 class="title">섬기러 왔다가, 더 큰 것을 받았습니다</h2>
+<div class="vcards">
+<div class="vcard rise d1"><p class="qmark" style="font-size:96px">“</p><p class="vt">미술이 싫다던 친구가 “린스쿨 덕분에 그림이 좋아졌다”고 말해 주었어요. 제가 더 큰 사랑을 받았습니다.</p><p class="vwho">미술 쌤 · 11기</p></div>
+<div class="vcard rise d2"><p class="qmark" style="font-size:96px">“</p><p class="vt">아이들과 선교지에서의 힘듦과 &nbsp;<br>그럼에도 받는 감사를 나눴어요.&nbsp;<br>아이들 마음에 하나님을 사랑하는 마음이 느껴졌습니다.</p><p class="vwho">독서 쌤 · 11기</p></div>
+<div class="vcard rise d3"><p class="qmark" style="font-size:96px">“</p><p class="vt">힘든 연습에도 불평 한마디 없던&nbsp;<br>아이가 참 기특했어요. 또 만나자는 인사와 축복기도로 12주를 마무리했습니다.</p><p class="vwho">피아노 쌤 · 11기</p></div>
+</div>
+
+</section>
+
+<section data-n="5" id="voice1">
+<p class="eyebrow">쌤들이 남긴 이야기</p>
+<div class="vsplit">
+<img class="photo rise" src="img/efff0e82.webp" alt="줌 화면에서 엄지를 든 학생과 쌤들의 수업 장면 그림" style="width:879px;height:490px;translate:-18px 0;box-sizing:border-box" data-crop="1 99.995% 50%">
+<div class="rise d1">
+<p class="qmark">“</p>
+<p class="vq">한국 사람을 만나는 유일한 시간이라며 잔뜩 기대하는 아이들을 보니 제가 더 기뻤어요.</p>
+<p class="vwho">영어 쌤 · 12기</p>
+</div>
+</div>
+
+</section>
+
+<section data-n="6" id="voice2" class="tint">
+<p class="eyebrow">쌤들이 남긴 이야기</p>
+<div class="vsplit flip">
+<div class="rise d1">
+<p class="qmark">“</p>
+<p class="vq">멀리 있는 한 아이를 위해 기도하고&nbsp;<br>준비하며, 한 영혼이 얼마나 소중한지&nbsp;<br>새삼 깨닫습니다.</p>
+<p class="vwho">영어 쌤 · 12기</p>
+</div>
+<img class="photo rise" src="img/a4f2cff4.webp" alt="노트북 화면에 교재를 띄우고 학생들과 수업하는 장면 그림" style="width:840px;height:630px">
+</div>
+
+</section>
+
+<section data-n="7" id="voice3" class="dark">
+<p class="eyebrow">글로벌 스쿨 쌤의 이야기</p>
+<div class="vsplit">
+<div class="rise d1">
+<p class="qmark">“</p>
+<p class="vq" style="width:910px;box-sizing:border-box">인터넷이 자주 끊겼는데, 소리가 다시&nbsp;<br>이어지자 아이들이 큰 소리로 따라 읽고 있었어요. 연결되는 것만으로도 감사한 수업이었습니다.</p>
+<p class="vwho">영어 쌤 · 글로벌 스쿨</p>
+</div>
+</div>
+<img src="img/dd48fdb3.webp" alt="KakaoTalk_Photo_2026-12-05-오전 4-40-47 002.jpeg" id="5a534213" style="position:absolute; top:47.2px; left:1080.67px; width:640px; height:480px">
+<img src="img/0bc6b797.webp" alt="KakaoTalk_Photo_2026-12-05-오전 4-40-47 001.jpeg" id="c9560e56" style="position:absolute; top:559.47px; left:1080.67px; width:640px; height:480px">
+
+</section>
+
+<section data-n="8" id="numbers" class="tint withfoot">
+<p class="eyebrow">숫자로 본 12기</p>
+<h2 class="title">한 학기 동안 이만큼 이어졌습니다</h2>
+<div class="stats">
+<div class="stat rise d1"><p class="num">83</p><p class="unit">학생</p><p class="note">린 MK스쿨<br>신청 학생</p></div>
+<div class="stat rise d2"><p class="num">49</p><p class="unit">가정</p><p class="note">함께한<br>선교사 가정</p></div>
+<div class="stat rise d3"><p class="num">17</p><p class="unit">나라</p><p class="note">학생들이<br>사는 나라</p></div>
+<div class="stat rise d4"><p class="num">79</p><p class="unit">선생님</p><p class="note">반을 맡아<br>수업한 쌤</p></div>
+<div class="stat rise d5"><p class="num">121</p><p class="unit">반</p><p class="note">MK스쿨 105<br>글로벌스쿨 16</p></div>
+</div>
+<div class="foot"><span>기준: 2026년 12월 4일 수강신청·교사 페이지 기록</span><span>4</span></div>
+
+</section>
+
+<section data-n="9" id="growth" class="withfoot">
+<p class="eyebrow">11기와 나란히 보기</p>
+<h2 class="title">지난 학기보다 더 많은 곳에 닿았습니다</h2>
+<div class="rows">
+<div class="row rise d1"><p class="lab">학생</p><p class="old">64</p><p class="arr">→</p><p class="new">83</p><p class="delta">19명 늘었어요</p></div>
+<div class="row rise d2"><p class="lab">가정</p><p class="old">35</p><p class="arr">→</p><p class="new">49</p><p class="delta">14가정 늘었어요</p></div>
+<div class="row rise d3"><p class="lab">나라</p><p class="old">13</p><p class="arr">→</p><p class="new">17</p><p class="delta">4개국 늘었어요</p></div>
+<div class="row rise d4"><p class="lab">수업한 선생님</p><p class="old">60</p><p class="arr">→</p><p class="new">79</p><p class="delta">19명 늘었어요</p></div>
+</div>
+<div class="foot"><span>회색 = 11기(2026년 3–6월) · 초록 = 12기(2026년 9–12월)</span><span>5</span></div>
+
+</section>
+
+<section data-n="10" id="classes" class="withfoot">
+<p class="eyebrow">린 MK스쿨 · 과목별 반</p>
+<h2 class="title">11개 과목, 105개 반이 열렸습니다</h2>
+<div class="bars">
+<div class="bar"><p class="bl">수학</p><div class="track"><div class="fill" style="width:1102px"></div><p class="bv">29반</p></div></div>
+<div class="bar"><p class="bl">악기</p><div class="track"><div class="fill" style="width:760px"></div><p class="bv">20반</p></div></div>
+<div class="bar"><p class="bl">영어회화</p><div class="track"><div class="fill" style="width:684px"></div><p class="bv">18반</p></div></div>
+<div class="bar"><p class="bl">영어</p><div class="track"><div class="fill" style="width:494px"></div><p class="bv">13반</p></div></div>
+<div class="bar"><p class="bl">과학</p><div class="track"><div class="fill lite" style="width:190px"></div><p class="bv">5반</p></div></div>
+<div class="bar"><p class="bl">독서</p><div class="track"><div class="fill lite" style="width:190px"></div><p class="bv">5반</p></div></div>
+<div class="bar"><p class="bl">코딩</p><div class="track"><div class="fill lite" style="width:190px"></div><p class="bv">5반</p></div></div>
+<div class="bar"><p class="bl">미술</p><div class="track"><div class="fill lite" style="width:190px"></div><p class="bv">5반</p></div></div>
+<div class="bar"><p class="bl">한국사</p><div class="track"><div class="fill lite" style="width:114px"></div><p class="bv">3반</p></div></div>
+<div class="bar"><p class="bl">한글동화</p><div class="track"><div class="fill lite" style="width:38px"></div><p class="bv">1반</p></div></div>
+<div class="bar"><p class="bl">AI</p><div class="track"><div class="fill lite" style="width:38px"></div><p class="bv">1반 · 새 과목</p></div></div>
+</div>
+<div class="foot"><span>수업 신청 194건 · 기본 1:n 그룹 수업</span><span>7</span></div>
+
+</section>
+
+<section data-n="11" id="countries" class="tint withfoot">
+<p class="eyebrow">학생들이 사는 나라</p>
+<h2 class="title">17개 나라에서 화면을 켰습니다</h2>
+<div class="chips">
+<div class="chip"><p class="cn">튀르키예</p><p class="cv">15</p></div>
+<div class="chip"><p class="cn">베트남</p><p class="cv">13</p></div>
+<div class="chip"><p class="cn">태국</p><p class="cv">10</p></div>
+<div class="chip"><p class="cn">인도네시아</p><p class="cv">8</p></div>
+<div class="chip"><p class="cn">멕시코</p><p class="cv">7</p></div>
+<div class="chip"><p class="cn">우즈베키스탄</p><p class="cv">6</p></div>
+<div class="chip back" style="background:#f7f8f3"><p class="cn">캄보디아&nbsp;</p><p class="cv">4</p></div>
+<div class="chip"><p class="cn">카자흐스탄</p><p class="cv">4</p></div>
+<div class="chip"><p class="cn">러시아</p><p class="cv">3</p></div>
+<div class="chip"><p class="cn">필리핀</p><p class="cv">3</p></div>
+<div class="chip"><p class="cn">방글라데시</p><p class="cv">3</p></div>
+<div class="chip back" style="background:#f7f8f3"><p class="cn">라오스&nbsp;</p><p class="cv">2</p></div>
+<div class="chip"><p class="cn">요르단</p><p class="cv">1</p></div>
+<div class="chip"><p class="cn">말레이시아</p><p class="cv">1</p></div>
+<div class="chip"><p class="cn">인도</p><p class="cv">1</p></div>
+<div class="chip new"><p class="cn">헝가리 · 처음</p><p class="cv">1</p></div>
+<div class="chip new"><p class="cn">대한민국 · 처음</p><p class="cv">1</p></div>
+</div>
+<div class="foot"><span>숫자 = 학생 수 · 처음 = 이번 학기 처음 · 다시 = 11기 이전에 함께했던 나라</span><span>8</span></div>
+
+</section>
+
+<section data-n="12" id="records" class="withfoot">
+<p class="eyebrow">선생님들이 남긴 출석부</p>
+<h2 class="title">매주 같은 자리에서 아이들을 기다렸습니다</h2>
+<div class="split">
+<div class="rise d1">
+<p class="bignum">839</p>
+<p class="bigunit">번의 수업이 기록되었습니다</p>
+<p class="lead">MK스쿨 739번 · 글로벌스쿨 100번<br>출석·지각을 합친 출석률은 <b style="color:var(--green)">92%</b>입니다.</p>
+</div>
+<div class="rise d2">
+<p class="body" style="font-weight:700;color:var(--ink)">달마다 기록된 수업 수</p>
+<div class="months">
+<div class="mcol"><p class="mv">251</p><div class="mbar" style="height:224px"></div><p class="ml">9월</p></div>
+<div class="mcol"><p class="mv">314</p><div class="mbar" style="height:280px"></div><p class="ml">10월</p></div>
+<div class="mcol"><p class="mv">266</p><div class="mbar" style="height:237px"></div><p class="ml">11월</p></div>
+</div>
+<p class="body" style="margin-top:24px">12월은 아직 수업이 이어지고 있습니다.</p>
+</div>
+</div>
+<div class="foot"><span>교사 페이지 출석부 기준 · 휴강 처리한 회차는 뺐습니다</span><span>9</span></div>
+
+</section>
+
+<section data-n="13" id="chapel" class="withfoot">
+<p class="eyebrow">MK채플과 전공설명회</p>
+<h2 class="title">매달 한 번, 아이들이 함께 예배했습니다</h2>
+<img src="img/f3c95d1c.webp" alt="스크린샷 2026-11-21 오후 10.00.27.png" id="3d43c94a" data-crop="1.0456 50% 53.224%" style="position:absolute; right:0; bottom:198.15px; width:960.58px; height:525.37px">
+<img src="img/25f38a16.webp" alt="스크린샷 2026-11-21 오후 10.00.37.png" id="6b092e4e" data-crop="1.0478 50% 58.883%" style="position:absolute; top:calc(50% + 79.17px); left:0.01px; width:959.42px; height:525.5px; transform:translateY(-50%)">
+
+</section>
+
+<section data-n="14" id="159ec9c8" class="withfoot">
+<p class="eyebrow">MK채플과 전공설명회</p>
+<h2 class="title">매달 한 번, 아이들이 함께 예배했습니다</h2>
+<div class="timeline">
+<div class="tstep rise d1"><div class="dot"></div><p class="tm">9월</p><p class="tt">MK채플</p><p class="body">셋째 주 토요일 저녁 9시(한국시간), 온라인으로 학기를 열었습니다.</p></div>
+<div class="tstep rise d2"><div class="dot"></div><p class="tm">10월</p><p class="tt">MK채플</p><p class="body">우리가 공부하는 이유와 하나님 나라의 정체성을 새겼습니다.</p></div>
+<div class="tstep rise d3"><div class="dot"></div><p class="tm">11월</p><p class="tt">마지막 MK채플</p><p class="body">이번 학기 채플을 은혜 가운데 마쳤습니다.</p></div>
+<div class="tstep last rise d4"><div class="dot"></div><p class="tm">12월 19일</p><p class="tt">전공설명회 · 저녁 9시</p><p class="body">선생님들의 전공 이야기와 선배의 진학 이야기를 나눕니다.</p></div>
+</div>
+<p class="lead" style="margin-top:auto">다가올 전공설명회는 물어볼 선배도, 가 볼 학교 설명회도&nbsp;<br>먼 아이들에게 진로가 조금 더 선명해지는 시간이 되기를 바랍니다.</p>
+<div class="foot"><span>대상: 린 MK스쿨 학생 · 온라인(줌) · 녹화본 없음</span><span>13</span></div>
+
+</section>
+
+<section data-n="15" id="global" class="tint withfoot">
+<p class="eyebrow">린 글로벌 스쿨</p>
+<h2 class="title">4개 나라의 현지 아이들과 영어로 만났습니다</h2>
+<div class="cards" style="grid-template-columns:repeat(4,1fr)">
+<div class="card rise d1"><p class="tag">인도네시아</p><h3>글로벌 영어 6반</h3><p class="body">난민 공부방의 청년·학생들과 요일별로 나눠 수업했습니다.</p></div>
+<div class="card rise d2"><p class="tag">요르단</p><h3>영어 3반 · 수학 1반</h3><p class="body">공부방 아이들과 수준별 세 반, 그리고 수학반이 함께했습니다.</p></div>
+<div class="card rise d3"><p class="tag">레바논 · 처음</p><h3>글로벌 영어 4반</h3><p class="body">이번 학기 새로 이어진 나라입니다. 4주 과정 그룹반으로 열었습니다.</p></div>
+<div class="card rise d4"><p class="tag">카자흐스탄</p><h3>글로벌 영어 2반</h3><p class="body">현지 센터의 열린 영어반이라 매주 새 얼굴이 찾아왔습니다.</p></div>
+</div>
+<p class="lead" style="margin-top:auto">선생님 11명 · 16개 반 · 수업 100번 기록</p>
+<div class="foot"><span>글로벌 스쿨 숫자는 MK스쿨 학생·가정·나라 수에 넣지 않았습니다</span><span>11</span></div>
+
+</section>
+
+<section data-n="16" id="fd551c32" class="tint withfoot">
+<p class="eyebrow">린 글로벌 스쿨</p>
+<h2 class="title">4개 나라의 현지 아이들과 영어로 만났습니다</h2>
+<div class="foot"><span>11</span></div>
+<img src="img/5fe16796.webp" alt="KakaoTalk_Photo_2026-12-05-오전 4-45-08 004.png" id="b119c329" style="position:absolute; top:323.98px; left:128px; width:640px; height:188px">
+<img src="img/26f9933e.webp" alt="KakaoTalk_Photo_2026-12-05-오전 4-45-08 001.png" id="a813509c" style="position:absolute; top:542.2px; left:128px; width:640px; height:445px">
+<img src="img/f3ce0782.webp" alt="인도네시아2.png" id="8527c7d8" style="position:absolute; right:128px; bottom:137.54px; width:795.16px; height:224.21px">
+<img src="img/5687c325.webp" alt="인도네시아.png" id="31711e74" data-crop="1 50% 61.23%" style="position:absolute; top:calc(50% - 28.17px); right:128px; width:795.16px; height:375.72px; transform:translateY(-50%)">
+<img src="img/877af27d.webp" alt="KakaoTalk_Photo_2026-12-05-오전 4-45-08 002.jpeg" id="14129798" style="position:absolute; top:772.72px; left:calc(50% - 215.83px); width:420.84px; height:243.29px; transform:translateX(-50%)">
+
+</section>
+
+<section data-n="17" id="ahead">
+<p class="eyebrow">학기 마무리</p>
+<h2 class="title">남은 일정을 함께 챙겨 주세요</h2>
+<div class="checks">
+<div class="check rise d1"><p class="cnum">1</p><p class="cwhen">마지막 수업 뒤</p><p class="cwhat">교사 페이지에서 출석부를 채우고 [종강] 버튼을 눌러 주세요.</p></div>
+<div class="check rise d2"><p class="cnum">2</p><p class="cwhen">12월 5일(토)</p><p class="cwhat">종강모임 1회차 · 저녁 6:30–9:00 · 압구정 비쏘 이음</p></div>
+<div class="check rise d3"><p class="cnum">3</p><p class="cwhen">12월 19일(토)</p><p class="cwhat">종강모임 2회차 · 낮 12:00–3:00 · 장소는 정해지는 대로 알려 드립니다</p></div>
+<div class="check rise d4"><p class="cnum">4</p><p class="cwhen">12월 19일(토)</p><p class="cwhat">전공설명회 · 저녁 9시(한국시간) · 온라인</p></div>
+</div>
+
+</section>
+
+<section data-n="18" id="prayer" class="dark">
+<p class="eyebrow">함께 드리는 기도</p>
+<h2 class="title">이렇게 기도해 주세요</h2>
+<div class="prayers">
+<div class="pray rise d1"><p class="pn">1</p><p class="pt">남은 수업들이 은혜 가운데 잘 마무리되고, 선생님들이 끝까지 기쁨으로 아이들을 섬기도록</p></div>
+<div class="pray rise d2"><p class="pn">2</p><p class="pt">이번 학기를 지나며 아이들이 하나님의 사랑을 경험하고, 각자의 자리에서 믿음으로 자라도록</p></div>
+<div class="pray rise d3"><p class="pn">3</p><p class="pt">전공설명회에서 아이들이 진로를 고민하며 하나님이 주신 부르심을 발견하도록</p></div>
+<div class="pray rise d4"><p class="pn">4</p><p class="pt">선생님들이 다음 세대를 향한 사랑을 새롭게 품고, 다음 학기에도 기쁨으로 이어 섬기도록</p></div>
+</div>
+<img class="logo rise" src="img/logo.png" alt="린스쿨 로고 RIN Root International Network" id="a8e9bed0" style="position:absolute;width:240px;height:123px;box-sizing:border-box;top:901px;left:1621px">
+
+</section>
+
+<section data-n="19" id="thanks" class="accent">
+<div style="margin-top:auto;margin-bottom:auto;width:1500px">
+<p class="eyebrow rise" style="color:#DCEBDF">고맙습니다</p>
+<p class="quote rise d1">선생님이 계셔서<br>린스쿨이 이어집니다</p>
+<p class="sign rise d2">화면 너머 아이들이 만난 건 수업만이 아니라,<br>자기를 기다려 주는 어른이었습니다.</p>
+</div>
+<img class="logo rise" src="img/logo.png" alt="린스쿨 로고 RIN Root International Network" id="5b307d4b" style="position:absolute;width:240px;height:123px;box-sizing:border-box;top:925px;left:1645px">
+
+</section>
+
+</div>
+<div id="ui"><button id="prev" aria-label="이전">◀</button><span id="cnt"></span><button id="next" aria-label="다음">▶</button><button id="fs" aria-label="전체화면">⛶</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');
+document.querySelectorAll('img[data-crop]').forEach(im=>{const p=im.dataset.crop.split(' ');im.style.objectPosition=p[1]+' '+p[2];});
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${s}) translate(-50%,-50%)`;}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((x,k)=>x.classList.toggle('on',k===i));document.getElementById('cnt').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);fit();show(i);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){show(i+1);e.preventDefault()}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key))show(i-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);else if(e.key==='f'||e.key==='F')fs();});
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(i-1)};document.getElementById('next').onclick=e=>{e.stopPropagation();show(i+1)};document.getElementById('fs').onclick=e=>{e.stopPropagation();fs()};
+document.body.addEventListener('click',e=>{if(e.target.closest('#ui'))return;show(e.clientX>innerWidth/3?i+1:i-1)});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(d<0?i+1:i-1);tx=null});
+</script>
+</body></html>
